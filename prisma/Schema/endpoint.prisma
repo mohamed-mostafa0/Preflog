@@ -1,0 +1,26 @@
+model Endpoint {
+    id String @id @default(uuid())
+    name String
+    path String
+    method HttpMethod 
+    expectedStatusCode Int @default(200)
+    timeout Int @default(5000)
+
+    projectId String
+    project Porject @relation(fields: [projectId] , references: [id])
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([projectId])  
+}
+
+enum HttpMethod {
+  GET
+  POST
+  PUT
+  PATCH
+  DELETE
+  HEAD
+  OPTIONS
+}
