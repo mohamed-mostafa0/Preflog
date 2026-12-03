@@ -23,10 +23,10 @@ export * from './enums.js';
  */
 export type Endpoint = Prisma.EndpointModel
 /**
- * Model Porject
+ * Model Project
  * 
  */
-export type Porject = Prisma.PorjectModel
+export type Project = Prisma.ProjectModel
 /**
  * Model User
  * 

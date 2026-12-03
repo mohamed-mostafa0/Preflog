@@ -3,6 +3,9 @@ import { ConfigModule } from '@nestjs/config';
 import { PrismaModule } from 'prisma/prisma.module';
 import { GlobalModule } from './Modules/global.module';
 import { AuthModule } from './Auth/auth.module';
+import { ProjectModule } from './Project/project.module';
+import { APP_FILTER } from '@nestjs/core';
+import { PrismaExceptionFilter } from './Common/Filters/prisma-exception.filter';
 
 @Module({
   imports: [
@@ -11,7 +14,14 @@ import { AuthModule } from './Auth/auth.module';
     }),
     PrismaModule,
     GlobalModule,
-    AuthModule
+    AuthModule,
+    ProjectModule
   ],
+    providers: [
+        {
+            provide: APP_FILTER,
+            useClass: PrismaExceptionFilter
+        }
+    ]
 })
 export class AppModule {}

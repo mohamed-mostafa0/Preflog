@@ -52,7 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Endpoint: 'Endpoint',
-  Porject: 'Porject',
+  Project: 'Project',
   User: 'User'
 } as const
 
@@ -87,7 +87,7 @@ export const EndpointScalarFieldEnum = {
 export type EndpointScalarFieldEnum = (typeof EndpointScalarFieldEnum)[keyof typeof EndpointScalarFieldEnum]
 
 
-export const PorjectScalarFieldEnum = {
+export const ProjectScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
@@ -97,7 +97,7 @@ export const PorjectScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type PorjectScalarFieldEnum = (typeof PorjectScalarFieldEnum)[keyof typeof PorjectScalarFieldEnum]
+export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {

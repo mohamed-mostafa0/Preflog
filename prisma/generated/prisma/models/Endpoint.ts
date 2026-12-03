@@ -252,7 +252,7 @@ export type EndpointWhereInput = {
   projectId?: Prisma.StringFilter<"Endpoint"> | string
   createdAt?: Prisma.DateTimeFilter<"Endpoint"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Endpoint"> | Date | string
-  project?: Prisma.XOR<Prisma.PorjectScalarRelationFilter, Prisma.PorjectWhereInput>
+  project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
 }
 
 export type EndpointOrderByWithRelationInput = {
@@ -265,7 +265,7 @@ export type EndpointOrderByWithRelationInput = {
   projectId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  project?: Prisma.PorjectOrderByWithRelationInput
+  project?: Prisma.ProjectOrderByWithRelationInput
 }
 
 export type EndpointWhereUniqueInput = Prisma.AtLeast<{
@@ -281,7 +281,7 @@ export type EndpointWhereUniqueInput = Prisma.AtLeast<{
   projectId?: Prisma.StringFilter<"Endpoint"> | string
   createdAt?: Prisma.DateTimeFilter<"Endpoint"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Endpoint"> | Date | string
-  project?: Prisma.XOR<Prisma.PorjectScalarRelationFilter, Prisma.PorjectWhereInput>
+  project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
 }, "id">
 
 export type EndpointOrderByWithAggregationInput = {
@@ -325,7 +325,7 @@ export type EndpointCreateInput = {
   timeout?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  project: Prisma.PorjectCreateNestedOneWithoutEndPointsInput
+  project: Prisma.ProjectCreateNestedOneWithoutEndPointsInput
 }
 
 export type EndpointUncheckedCreateInput = {
@@ -349,7 +349,7 @@ export type EndpointUpdateInput = {
   timeout?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  project?: Prisma.PorjectUpdateOneRequiredWithoutEndPointsNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutEndPointsNestedInput
 }
 
 export type EndpointUncheckedUpdateInput = {
@@ -636,7 +636,7 @@ export type EndpointSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   projectId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  project?: boolean | Prisma.PorjectDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["endpoint"]>
 
 export type EndpointSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -649,7 +649,7 @@ export type EndpointSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   projectId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  project?: boolean | Prisma.PorjectDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["endpoint"]>
 
 export type EndpointSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -662,7 +662,7 @@ export type EndpointSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   projectId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  project?: boolean | Prisma.PorjectDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["endpoint"]>
 
 export type EndpointSelectScalar = {
@@ -679,19 +679,19 @@ export type EndpointSelectScalar = {
 
 export type EndpointOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "path" | "method" | "expectedStatusCode" | "timeout" | "projectId" | "createdAt" | "updatedAt", ExtArgs["result"]["endpoint"]>
 export type EndpointInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  project?: boolean | Prisma.PorjectDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
 }
 export type EndpointIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  project?: boolean | Prisma.PorjectDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
 }
 export type EndpointIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  project?: boolean | Prisma.PorjectDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
 }
 
 export type $EndpointPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Endpoint"
   objects: {
-    project: Prisma.$PorjectPayload<ExtArgs>
+    project: Prisma.$ProjectPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1097,7 +1097,7 @@ readonly fields: EndpointFieldRefs;
  */
 export interface Prisma__EndpointClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  project<T extends Prisma.PorjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PorjectDefaultArgs<ExtArgs>>): Prisma.Prisma__PorjectClient<runtime.Types.Result.GetResult<Prisma.$PorjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  project<T extends Prisma.ProjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

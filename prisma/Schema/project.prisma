@@ -1,4 +1,4 @@
-model Porject {
+model Project {
     id String @id @default(uuid())
     name String
     description String?
@@ -13,5 +13,6 @@ model Porject {
     updatedAt DateTime @updatedAt
 
     @@index([ownerId])
+    @@map("projects")
 
 }
