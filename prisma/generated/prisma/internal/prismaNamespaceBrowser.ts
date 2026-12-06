@@ -75,6 +75,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const EndpointScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  description: 'description',
   path: 'path',
   method: 'method',
   expectedStatusCode: 'expectedStatusCode',

@@ -1,14 +1,17 @@
 import { Module } from "@nestjs/common";
-import { ProjectController } from "./project.controller";
-import { PorjectService } from "./project.service";
-import { ProjectRepository } from "./Repository/project.repository";
-
-
+import { PrismaModule } from "prisma/prisma.module";
+import { ProjectController } from "src/Project/project.controller";
+import { ProjectService } from "src/Project/project.service";
+import { ProjectRepository } from "src/Project/Repository/project.repository";
 
 
 @Module({
-    controllers:[ProjectController],
-    providers:[PorjectService , ProjectRepository]
+    imports: [PrismaModule],
+    providers: [
+        ProjectService,
+        ProjectRepository
+    ],
+    controllers: [ProjectController],
+    exports: [ProjectRepository]
 })
-
-export class ProjectModule{}
+export class ProjectModule {}

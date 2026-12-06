@@ -10,7 +10,7 @@ import { UpdateProjectDto } from "./DTOs/update-project.dto";
 
 
 @Injectable()
-export class PorjectService {
+export class ProjectService {
     constructor(private readonly projectRepo:ProjectRepository){}
 
 
@@ -36,6 +36,8 @@ export class PorjectService {
             id,
             ownerId
         });
+
+        if(!project) throw new NotFoundException("Porject not found")
 
         return { project };
     }

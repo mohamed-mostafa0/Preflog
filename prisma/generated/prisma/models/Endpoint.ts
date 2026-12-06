@@ -39,6 +39,7 @@ export type EndpointSumAggregateOutputType = {
 export type EndpointMinAggregateOutputType = {
   id: string | null
   name: string | null
+  description: string | null
   path: string | null
   method: $Enums.HttpMethod | null
   expectedStatusCode: number | null
@@ -51,6 +52,7 @@ export type EndpointMinAggregateOutputType = {
 export type EndpointMaxAggregateOutputType = {
   id: string | null
   name: string | null
+  description: string | null
   path: string | null
   method: $Enums.HttpMethod | null
   expectedStatusCode: number | null
@@ -63,6 +65,7 @@ export type EndpointMaxAggregateOutputType = {
 export type EndpointCountAggregateOutputType = {
   id: number
   name: number
+  description: number
   path: number
   method: number
   expectedStatusCode: number
@@ -87,6 +90,7 @@ export type EndpointSumAggregateInputType = {
 export type EndpointMinAggregateInputType = {
   id?: true
   name?: true
+  description?: true
   path?: true
   method?: true
   expectedStatusCode?: true
@@ -99,6 +103,7 @@ export type EndpointMinAggregateInputType = {
 export type EndpointMaxAggregateInputType = {
   id?: true
   name?: true
+  description?: true
   path?: true
   method?: true
   expectedStatusCode?: true
@@ -111,6 +116,7 @@ export type EndpointMaxAggregateInputType = {
 export type EndpointCountAggregateInputType = {
   id?: true
   name?: true
+  description?: true
   path?: true
   method?: true
   expectedStatusCode?: true
@@ -210,6 +216,7 @@ export type EndpointGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 export type EndpointGroupByOutputType = {
   id: string
   name: string
+  description: string | null
   path: string
   method: $Enums.HttpMethod
   expectedStatusCode: number
@@ -245,6 +252,7 @@ export type EndpointWhereInput = {
   NOT?: Prisma.EndpointWhereInput | Prisma.EndpointWhereInput[]
   id?: Prisma.StringFilter<"Endpoint"> | string
   name?: Prisma.StringFilter<"Endpoint"> | string
+  description?: Prisma.StringNullableFilter<"Endpoint"> | string | null
   path?: Prisma.StringFilter<"Endpoint"> | string
   method?: Prisma.EnumHttpMethodFilter<"Endpoint"> | $Enums.HttpMethod
   expectedStatusCode?: Prisma.IntFilter<"Endpoint"> | number
@@ -258,6 +266,7 @@ export type EndpointWhereInput = {
 export type EndpointOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   path?: Prisma.SortOrder
   method?: Prisma.SortOrder
   expectedStatusCode?: Prisma.SortOrder
@@ -274,6 +283,7 @@ export type EndpointWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.EndpointWhereInput[]
   NOT?: Prisma.EndpointWhereInput | Prisma.EndpointWhereInput[]
   name?: Prisma.StringFilter<"Endpoint"> | string
+  description?: Prisma.StringNullableFilter<"Endpoint"> | string | null
   path?: Prisma.StringFilter<"Endpoint"> | string
   method?: Prisma.EnumHttpMethodFilter<"Endpoint"> | $Enums.HttpMethod
   expectedStatusCode?: Prisma.IntFilter<"Endpoint"> | number
@@ -287,6 +297,7 @@ export type EndpointWhereUniqueInput = Prisma.AtLeast<{
 export type EndpointOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   path?: Prisma.SortOrder
   method?: Prisma.SortOrder
   expectedStatusCode?: Prisma.SortOrder
@@ -307,6 +318,7 @@ export type EndpointScalarWhereWithAggregatesInput = {
   NOT?: Prisma.EndpointScalarWhereWithAggregatesInput | Prisma.EndpointScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Endpoint"> | string
   name?: Prisma.StringWithAggregatesFilter<"Endpoint"> | string
+  description?: Prisma.StringNullableWithAggregatesFilter<"Endpoint"> | string | null
   path?: Prisma.StringWithAggregatesFilter<"Endpoint"> | string
   method?: Prisma.EnumHttpMethodWithAggregatesFilter<"Endpoint"> | $Enums.HttpMethod
   expectedStatusCode?: Prisma.IntWithAggregatesFilter<"Endpoint"> | number
@@ -319,6 +331,7 @@ export type EndpointScalarWhereWithAggregatesInput = {
 export type EndpointCreateInput = {
   id?: string
   name: string
+  description?: string | null
   path: string
   method: $Enums.HttpMethod
   expectedStatusCode?: number
@@ -331,6 +344,7 @@ export type EndpointCreateInput = {
 export type EndpointUncheckedCreateInput = {
   id?: string
   name: string
+  description?: string | null
   path: string
   method: $Enums.HttpMethod
   expectedStatusCode?: number
@@ -343,6 +357,7 @@ export type EndpointUncheckedCreateInput = {
 export type EndpointUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   path?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumHttpMethodFieldUpdateOperationsInput | $Enums.HttpMethod
   expectedStatusCode?: Prisma.IntFieldUpdateOperationsInput | number
@@ -355,6 +370,7 @@ export type EndpointUpdateInput = {
 export type EndpointUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   path?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumHttpMethodFieldUpdateOperationsInput | $Enums.HttpMethod
   expectedStatusCode?: Prisma.IntFieldUpdateOperationsInput | number
@@ -367,6 +383,7 @@ export type EndpointUncheckedUpdateInput = {
 export type EndpointCreateManyInput = {
   id?: string
   name: string
+  description?: string | null
   path: string
   method: $Enums.HttpMethod
   expectedStatusCode?: number
@@ -379,6 +396,7 @@ export type EndpointCreateManyInput = {
 export type EndpointUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   path?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumHttpMethodFieldUpdateOperationsInput | $Enums.HttpMethod
   expectedStatusCode?: Prisma.IntFieldUpdateOperationsInput | number
@@ -390,6 +408,7 @@ export type EndpointUpdateManyMutationInput = {
 export type EndpointUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   path?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumHttpMethodFieldUpdateOperationsInput | $Enums.HttpMethod
   expectedStatusCode?: Prisma.IntFieldUpdateOperationsInput | number
@@ -402,6 +421,7 @@ export type EndpointUncheckedUpdateManyInput = {
 export type EndpointCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   path?: Prisma.SortOrder
   method?: Prisma.SortOrder
   expectedStatusCode?: Prisma.SortOrder
@@ -419,6 +439,7 @@ export type EndpointAvgOrderByAggregateInput = {
 export type EndpointMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   path?: Prisma.SortOrder
   method?: Prisma.SortOrder
   expectedStatusCode?: Prisma.SortOrder
@@ -431,6 +452,7 @@ export type EndpointMaxOrderByAggregateInput = {
 export type EndpointMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   path?: Prisma.SortOrder
   method?: Prisma.SortOrder
   expectedStatusCode?: Prisma.SortOrder
@@ -457,6 +479,10 @@ export type EndpointOrderByRelationAggregateInput = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type EnumHttpMethodFieldUpdateOperationsInput = {
@@ -520,6 +546,7 @@ export type EndpointUncheckedUpdateManyWithoutProjectNestedInput = {
 export type EndpointCreateWithoutProjectInput = {
   id?: string
   name: string
+  description?: string | null
   path: string
   method: $Enums.HttpMethod
   expectedStatusCode?: number
@@ -531,6 +558,7 @@ export type EndpointCreateWithoutProjectInput = {
 export type EndpointUncheckedCreateWithoutProjectInput = {
   id?: string
   name: string
+  description?: string | null
   path: string
   method: $Enums.HttpMethod
   expectedStatusCode?: number
@@ -571,6 +599,7 @@ export type EndpointScalarWhereInput = {
   NOT?: Prisma.EndpointScalarWhereInput | Prisma.EndpointScalarWhereInput[]
   id?: Prisma.StringFilter<"Endpoint"> | string
   name?: Prisma.StringFilter<"Endpoint"> | string
+  description?: Prisma.StringNullableFilter<"Endpoint"> | string | null
   path?: Prisma.StringFilter<"Endpoint"> | string
   method?: Prisma.EnumHttpMethodFilter<"Endpoint"> | $Enums.HttpMethod
   expectedStatusCode?: Prisma.IntFilter<"Endpoint"> | number
@@ -583,6 +612,7 @@ export type EndpointScalarWhereInput = {
 export type EndpointCreateManyProjectInput = {
   id?: string
   name: string
+  description?: string | null
   path: string
   method: $Enums.HttpMethod
   expectedStatusCode?: number
@@ -594,6 +624,7 @@ export type EndpointCreateManyProjectInput = {
 export type EndpointUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   path?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumHttpMethodFieldUpdateOperationsInput | $Enums.HttpMethod
   expectedStatusCode?: Prisma.IntFieldUpdateOperationsInput | number
@@ -605,6 +636,7 @@ export type EndpointUpdateWithoutProjectInput = {
 export type EndpointUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   path?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumHttpMethodFieldUpdateOperationsInput | $Enums.HttpMethod
   expectedStatusCode?: Prisma.IntFieldUpdateOperationsInput | number
@@ -616,6 +648,7 @@ export type EndpointUncheckedUpdateWithoutProjectInput = {
 export type EndpointUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   path?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumHttpMethodFieldUpdateOperationsInput | $Enums.HttpMethod
   expectedStatusCode?: Prisma.IntFieldUpdateOperationsInput | number
@@ -629,6 +662,7 @@ export type EndpointUncheckedUpdateManyWithoutProjectInput = {
 export type EndpointSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  description?: boolean
   path?: boolean
   method?: boolean
   expectedStatusCode?: boolean
@@ -642,6 +676,7 @@ export type EndpointSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type EndpointSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  description?: boolean
   path?: boolean
   method?: boolean
   expectedStatusCode?: boolean
@@ -655,6 +690,7 @@ export type EndpointSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type EndpointSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  description?: boolean
   path?: boolean
   method?: boolean
   expectedStatusCode?: boolean
@@ -668,6 +704,7 @@ export type EndpointSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type EndpointSelectScalar = {
   id?: boolean
   name?: boolean
+  description?: boolean
   path?: boolean
   method?: boolean
   expectedStatusCode?: boolean
@@ -677,7 +714,7 @@ export type EndpointSelectScalar = {
   updatedAt?: boolean
 }
 
-export type EndpointOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "path" | "method" | "expectedStatusCode" | "timeout" | "projectId" | "createdAt" | "updatedAt", ExtArgs["result"]["endpoint"]>
+export type EndpointOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "path" | "method" | "expectedStatusCode" | "timeout" | "projectId" | "createdAt" | "updatedAt", ExtArgs["result"]["endpoint"]>
 export type EndpointInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
 }
@@ -696,6 +733,7 @@ export type $EndpointPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
+    description: string | null
     path: string
     method: $Enums.HttpMethod
     expectedStatusCode: number
@@ -1129,6 +1167,7 @@ export interface Prisma__EndpointClient<T, Null = never, ExtArgs extends runtime
 export interface EndpointFieldRefs {
   readonly id: Prisma.FieldRef<"Endpoint", 'String'>
   readonly name: Prisma.FieldRef<"Endpoint", 'String'>
+  readonly description: Prisma.FieldRef<"Endpoint", 'String'>
   readonly path: Prisma.FieldRef<"Endpoint", 'String'>
   readonly method: Prisma.FieldRef<"Endpoint", 'HttpMethod'>
   readonly expectedStatusCode: Prisma.FieldRef<"Endpoint", 'Int'>

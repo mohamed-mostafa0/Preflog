@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, Param, Patch, Post } from "@nestjs/commo
 import { Auth, AuthUser } from "src/Common/Decorators/auth.decorator";
 import { UserRole } from "prisma/generated/prisma/enums";
 import { type User } from "prisma/generated/prisma/client";
-import { PorjectService } from "./project.service";
+import { ProjectService } from "./project.service";
 import { CreateProjectDto } from "./DTOs/create-project.dto";
 import { UpdateProjectDto } from "./DTOs/update-project.dto";
 
@@ -16,7 +16,7 @@ import { UpdateProjectDto } from "./DTOs/update-project.dto";
 @Controller("/project")
 export class ProjectController {
     constructor(
-        private readonly projectService:PorjectService
+        private readonly projectService:ProjectService
     
     ){}
 

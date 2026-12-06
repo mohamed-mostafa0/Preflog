@@ -1,18 +1,20 @@
 model Endpoint {
-    id String @id @default(uuid())
-    name String
-    path String
-    method HttpMethod 
-    expectedStatusCode Int @default(200)
-    timeout Int @default(5000)
+  id                 String     @id @default(uuid())
+  name               String
+  description        String?
+  path               String
+  method             HttpMethod
+  expectedStatusCode Int        @default(200)
+  timeout            Int        @default(5000)
 
-    projectId String
-    project Project @relation(fields: [projectId] , references: [id])
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id])
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-    @@index([projectId])  
+  @@index([projectId])
+  @@map("endpoints")
 }
 
 enum HttpMethod {

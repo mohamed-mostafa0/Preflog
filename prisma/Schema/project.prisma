@@ -1,11 +1,11 @@
 model Project {
-    id String @id @default(uuid())
-    name String
+    id          String  @id @default(uuid())
+    name        String
     description String?
-    baseUrl String
+    baseUrl     String
 
     ownerId String
-    owner User @relation(fields: [ownerId] , references: [id])
+    owner   User   @relation(fields: [ownerId], references: [id])
 
     endPoints Endpoint[]
 
@@ -14,5 +14,4 @@ model Project {
 
     @@index([ownerId])
     @@map("projects")
-
 }
