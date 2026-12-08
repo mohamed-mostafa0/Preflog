@@ -34,6 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/docs/vercel">Vercel setup</Link>
               <Link href="/eula">Terms</Link>
               <Link href="/privacy">Privacy</Link>
+              <Link href="/support">Support</Link>
             </nav>
           </div>
         </footer>

@@ -15,10 +15,12 @@ export default function PrivacyPage() {
       <p>The planned integration uses a server-side access token to check the projects you share and identify the deployment URLs assigned to them. You can revoke access by uninstalling the integration from Vercel.</p>
 
       <h2>Retention and deletion</h2>
-      <p>[Confirm what is retained, for how long, and how users can request access or deletion.]</p>
+      <p>Preflog keeps your account details, project settings, and endpoint settings while your account is active. We delete this data when we process your account deletion request.</p>
+      <p>Once the Vercel integration is available, Preflog will delete its stored Vercel access token when you disconnect Vercel.</p>
+      <p>To request a copy of your data or ask us to delete your account, email the privacy contact below. Requests are handled manually.</p>
 
       <h2>Privacy contact</h2>
-      <p>Operator: [Preflog operator name]<br />Contact: [public privacy email]</p>
+      <p>Operator: Mohamed Mostafa<br />Contact: <a href="mailto:mohamedmostafa7474@gmail.com">mohamedmostafa7474@gmail.com</a></p>
     </main>
   );
 }
