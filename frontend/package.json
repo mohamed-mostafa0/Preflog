@@ -11,6 +11,9 @@
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
+    "@tanstack/react-query": "^5.108.6",
+    "axios": "^1.22.0",
+    "formik": "^2.4.9",
     "geist": "^1.9.2",
     "next": "^16.1.0",
     "react": "^19.2.0",

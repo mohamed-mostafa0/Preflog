@@ -10,6 +10,8 @@ model User {
     isActive   Boolean @default(true)
 
     projects Project[]
+    vercelConnectStates VercelConnectState[]
+    vercelInstallation VercelInstallation[]
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt

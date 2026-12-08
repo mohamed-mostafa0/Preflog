@@ -11,4 +11,6 @@
 export type * from './models/Endpoint.js'
 export type * from './models/Project.js'
 export type * from './models/User.js'
+export type * from './models/VercelConnectState.js'
+export type * from './models/VercelInstallation.js'
 export type * from './commonInputTypes.js'

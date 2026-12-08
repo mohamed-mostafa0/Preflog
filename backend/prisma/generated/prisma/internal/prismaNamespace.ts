@@ -399,7 +399,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Endpoint: 'Endpoint',
   Project: 'Project',
-  User: 'User'
+  User: 'User',
+  VercelConnectState: 'VercelConnectState',
+  VercelInstallation: 'VercelInstallation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "endpoint" | "project" | "user"
+    modelProps: "endpoint" | "project" | "user" | "vercelConnectState" | "vercelInstallation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -641,6 +643,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    VercelConnectState: {
+      payload: Prisma.$VercelConnectStatePayload<ExtArgs>
+      fields: Prisma.VercelConnectStateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VercelConnectStateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelConnectStatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VercelConnectStateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelConnectStatePayload>
+        }
+        findFirst: {
+          args: Prisma.VercelConnectStateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelConnectStatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VercelConnectStateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelConnectStatePayload>
+        }
+        findMany: {
+          args: Prisma.VercelConnectStateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelConnectStatePayload>[]
+        }
+        create: {
+          args: Prisma.VercelConnectStateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelConnectStatePayload>
+        }
+        createMany: {
+          args: Prisma.VercelConnectStateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VercelConnectStateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelConnectStatePayload>[]
+        }
+        delete: {
+          args: Prisma.VercelConnectStateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelConnectStatePayload>
+        }
+        update: {
+          args: Prisma.VercelConnectStateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelConnectStatePayload>
+        }
+        deleteMany: {
+          args: Prisma.VercelConnectStateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VercelConnectStateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VercelConnectStateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelConnectStatePayload>[]
+        }
+        upsert: {
+          args: Prisma.VercelConnectStateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelConnectStatePayload>
+        }
+        aggregate: {
+          args: Prisma.VercelConnectStateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVercelConnectState>
+        }
+        groupBy: {
+          args: Prisma.VercelConnectStateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VercelConnectStateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VercelConnectStateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VercelConnectStateCountAggregateOutputType> | number
+        }
+      }
+    }
+    VercelInstallation: {
+      payload: Prisma.$VercelInstallationPayload<ExtArgs>
+      fields: Prisma.VercelInstallationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VercelInstallationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelInstallationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VercelInstallationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelInstallationPayload>
+        }
+        findFirst: {
+          args: Prisma.VercelInstallationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelInstallationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VercelInstallationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelInstallationPayload>
+        }
+        findMany: {
+          args: Prisma.VercelInstallationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelInstallationPayload>[]
+        }
+        create: {
+          args: Prisma.VercelInstallationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelInstallationPayload>
+        }
+        createMany: {
+          args: Prisma.VercelInstallationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VercelInstallationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelInstallationPayload>[]
+        }
+        delete: {
+          args: Prisma.VercelInstallationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelInstallationPayload>
+        }
+        update: {
+          args: Prisma.VercelInstallationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelInstallationPayload>
+        }
+        deleteMany: {
+          args: Prisma.VercelInstallationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VercelInstallationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VercelInstallationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelInstallationPayload>[]
+        }
+        upsert: {
+          args: Prisma.VercelInstallationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VercelInstallationPayload>
+        }
+        aggregate: {
+          args: Prisma.VercelInstallationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVercelInstallation>
+        }
+        groupBy: {
+          args: Prisma.VercelInstallationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VercelInstallationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VercelInstallationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VercelInstallationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -725,6 +875,24 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const VercelConnectStateScalarFieldEnum = {
+  stateHash: 'stateHash',
+  userId: 'userId',
+  expiresAt: 'expiresAt'
+} as const
+
+export type VercelConnectStateScalarFieldEnum = (typeof VercelConnectStateScalarFieldEnum)[keyof typeof VercelConnectStateScalarFieldEnum]
+
+
+export const VercelInstallationScalarFieldEnum = {
+  installationId: 'installationId',
+  userId: 'userId',
+  teamId: 'teamId'
+} as const
+
+export type VercelInstallationScalarFieldEnum = (typeof VercelInstallationScalarFieldEnum)[keyof typeof VercelInstallationScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1001,6 +1169,8 @@ export type GlobalOmitConfig = {
   endpoint?: Prisma.EndpointOmit
   project?: Prisma.ProjectOmit
   user?: Prisma.UserOmit
+  vercelConnectState?: Prisma.VercelConnectStateOmit
+  vercelInstallation?: Prisma.VercelInstallationOmit
 }
 
 /* Types for Logging */

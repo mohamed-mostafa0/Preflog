@@ -7,6 +7,7 @@ import { ProjectModule } from './Project/project.module';
 import { APP_FILTER } from '@nestjs/core';
 import { PrismaExceptionFilter } from './Common/Filters/prisma-exception.filter';
 import { EndpointModule } from './Endpoint/endpoint.module';
+import { VercelModule } from './Vercel/vercel.module';
 
 @Module({
   imports: [
@@ -17,7 +18,8 @@ import { EndpointModule } from './Endpoint/endpoint.module';
     GlobalModule,
     AuthModule,
     ProjectModule,
-    EndpointModule
+    EndpointModule,
+    VercelModule
   ],
     providers: [
         {

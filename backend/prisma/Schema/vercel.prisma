@@ -1,0 +1,20 @@
+model VercelConnectState {
+  stateHash String   @id
+  userId    String
+  expiresAt DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("vercel_connect_states")
+}
+
+model VercelInstallation {
+  installationId String  @id
+  userId         String
+  teamId         String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("vercel_installations")
+}

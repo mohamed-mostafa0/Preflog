@@ -54,3 +54,13 @@ export type Project = Prisma.ProjectModel
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model VercelConnectState
+ * 
+ */
+export type VercelConnectState = Prisma.VercelConnectStateModel
+/**
+ * Model VercelInstallation
+ * 
+ */
+export type VercelInstallation = Prisma.VercelInstallationModel

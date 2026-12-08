@@ -53,7 +53,9 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Endpoint: 'Endpoint',
   Project: 'Project',
-  User: 'User'
+  User: 'User',
+  VercelConnectState: 'VercelConnectState',
+  VercelInstallation: 'VercelInstallation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -117,6 +119,24 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const VercelConnectStateScalarFieldEnum = {
+  stateHash: 'stateHash',
+  userId: 'userId',
+  expiresAt: 'expiresAt'
+} as const
+
+export type VercelConnectStateScalarFieldEnum = (typeof VercelConnectStateScalarFieldEnum)[keyof typeof VercelConnectStateScalarFieldEnum]
+
+
+export const VercelInstallationScalarFieldEnum = {
+  installationId: 'installationId',
+  userId: 'userId',
+  teamId: 'teamId'
+} as const
+
+export type VercelInstallationScalarFieldEnum = (typeof VercelInstallationScalarFieldEnum)[keyof typeof VercelInstallationScalarFieldEnum]
 
 
 export const SortOrder = {

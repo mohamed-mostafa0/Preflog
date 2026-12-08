@@ -223,6 +223,8 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   projects?: Prisma.ProjectListRelationFilter
+  vercelConnectStates?: Prisma.VercelConnectStateListRelationFilter
+  vercelInstallation?: Prisma.VercelInstallationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -237,6 +239,8 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   projects?: Prisma.ProjectOrderByRelationAggregateInput
+  vercelConnectStates?: Prisma.VercelConnectStateOrderByRelationAggregateInput
+  vercelInstallation?: Prisma.VercelInstallationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -254,6 +258,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   projects?: Prisma.ProjectListRelationFilter
+  vercelConnectStates?: Prisma.VercelConnectStateListRelationFilter
+  vercelInstallation?: Prisma.VercelInstallationListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -300,6 +306,8 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
+  vercelConnectStates?: Prisma.VercelConnectStateCreateNestedManyWithoutUserInput
+  vercelInstallation?: Prisma.VercelInstallationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -314,6 +322,8 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  vercelConnectStates?: Prisma.VercelConnectStateUncheckedCreateNestedManyWithoutUserInput
+  vercelInstallation?: Prisma.VercelInstallationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -328,6 +338,8 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
+  vercelConnectStates?: Prisma.VercelConnectStateUpdateManyWithoutUserNestedInput
+  vercelInstallation?: Prisma.VercelInstallationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -342,6 +354,8 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  vercelConnectStates?: Prisma.VercelConnectStateUncheckedUpdateManyWithoutUserNestedInput
+  vercelInstallation?: Prisma.VercelInstallationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -449,6 +463,34 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type UserCreateNestedOneWithoutVercelConnectStatesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVercelConnectStatesInput, Prisma.UserUncheckedCreateWithoutVercelConnectStatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVercelConnectStatesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutVercelConnectStatesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVercelConnectStatesInput, Prisma.UserUncheckedCreateWithoutVercelConnectStatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVercelConnectStatesInput
+  upsert?: Prisma.UserUpsertWithoutVercelConnectStatesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVercelConnectStatesInput, Prisma.UserUpdateWithoutVercelConnectStatesInput>, Prisma.UserUncheckedUpdateWithoutVercelConnectStatesInput>
+}
+
+export type UserCreateNestedOneWithoutVercelInstallationInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVercelInstallationInput, Prisma.UserUncheckedCreateWithoutVercelInstallationInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVercelInstallationInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutVercelInstallationNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVercelInstallationInput, Prisma.UserUncheckedCreateWithoutVercelInstallationInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVercelInstallationInput
+  upsert?: Prisma.UserUpsertWithoutVercelInstallationInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVercelInstallationInput, Prisma.UserUpdateWithoutVercelInstallationInput>, Prisma.UserUncheckedUpdateWithoutVercelInstallationInput>
+}
+
 export type UserCreateWithoutProjectsInput = {
   id?: string
   firstName: string
@@ -460,6 +502,8 @@ export type UserCreateWithoutProjectsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  vercelConnectStates?: Prisma.VercelConnectStateCreateNestedManyWithoutUserInput
+  vercelInstallation?: Prisma.VercelInstallationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProjectsInput = {
@@ -473,6 +517,8 @@ export type UserUncheckedCreateWithoutProjectsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  vercelConnectStates?: Prisma.VercelConnectStateUncheckedCreateNestedManyWithoutUserInput
+  vercelInstallation?: Prisma.VercelInstallationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProjectsInput = {
@@ -502,6 +548,8 @@ export type UserUpdateWithoutProjectsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vercelConnectStates?: Prisma.VercelConnectStateUpdateManyWithoutUserNestedInput
+  vercelInstallation?: Prisma.VercelInstallationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectsInput = {
@@ -515,6 +563,160 @@ export type UserUncheckedUpdateWithoutProjectsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vercelConnectStates?: Prisma.VercelConnectStateUncheckedUpdateManyWithoutUserNestedInput
+  vercelInstallation?: Prisma.VercelInstallationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutVercelConnectStatesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  password: string
+  role?: $Enums.UserRole
+  isVerified?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
+  vercelInstallation?: Prisma.VercelInstallationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutVercelConnectStatesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  password: string
+  role?: $Enums.UserRole
+  isVerified?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  vercelInstallation?: Prisma.VercelInstallationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutVercelConnectStatesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutVercelConnectStatesInput, Prisma.UserUncheckedCreateWithoutVercelConnectStatesInput>
+}
+
+export type UserUpsertWithoutVercelConnectStatesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutVercelConnectStatesInput, Prisma.UserUncheckedUpdateWithoutVercelConnectStatesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutVercelConnectStatesInput, Prisma.UserUncheckedCreateWithoutVercelConnectStatesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutVercelConnectStatesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutVercelConnectStatesInput, Prisma.UserUncheckedUpdateWithoutVercelConnectStatesInput>
+}
+
+export type UserUpdateWithoutVercelConnectStatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
+  vercelInstallation?: Prisma.VercelInstallationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutVercelConnectStatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  vercelInstallation?: Prisma.VercelInstallationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutVercelInstallationInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  password: string
+  role?: $Enums.UserRole
+  isVerified?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
+  vercelConnectStates?: Prisma.VercelConnectStateCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutVercelInstallationInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  password: string
+  role?: $Enums.UserRole
+  isVerified?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  vercelConnectStates?: Prisma.VercelConnectStateUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutVercelInstallationInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutVercelInstallationInput, Prisma.UserUncheckedCreateWithoutVercelInstallationInput>
+}
+
+export type UserUpsertWithoutVercelInstallationInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutVercelInstallationInput, Prisma.UserUncheckedUpdateWithoutVercelInstallationInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutVercelInstallationInput, Prisma.UserUncheckedCreateWithoutVercelInstallationInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutVercelInstallationInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutVercelInstallationInput, Prisma.UserUncheckedUpdateWithoutVercelInstallationInput>
+}
+
+export type UserUpdateWithoutVercelInstallationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
+  vercelConnectStates?: Prisma.VercelConnectStateUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutVercelInstallationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  vercelConnectStates?: Prisma.VercelConnectStateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -524,10 +726,14 @@ export type UserUncheckedUpdateWithoutProjectsInput = {
 
 export type UserCountOutputType = {
   projects: number
+  vercelConnectStates: number
+  vercelInstallation: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | UserCountOutputTypeCountProjectsArgs
+  vercelConnectStates?: boolean | UserCountOutputTypeCountVercelConnectStatesArgs
+  vercelInstallation?: boolean | UserCountOutputTypeCountVercelInstallationArgs
 }
 
 /**
@@ -547,6 +753,20 @@ export type UserCountOutputTypeCountProjectsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.ProjectWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountVercelConnectStatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VercelConnectStateWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountVercelInstallationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VercelInstallationWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -560,6 +780,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   projects?: boolean | Prisma.User$projectsArgs<ExtArgs>
+  vercelConnectStates?: boolean | Prisma.User$vercelConnectStatesArgs<ExtArgs>
+  vercelInstallation?: boolean | Prisma.User$vercelInstallationArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -605,6 +827,8 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "password" | "role" | "isVerified" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | Prisma.User$projectsArgs<ExtArgs>
+  vercelConnectStates?: boolean | Prisma.User$vercelConnectStatesArgs<ExtArgs>
+  vercelInstallation?: boolean | Prisma.User$vercelInstallationArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -614,6 +838,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     projects: Prisma.$ProjectPayload<ExtArgs>[]
+    vercelConnectStates: Prisma.$VercelConnectStatePayload<ExtArgs>[]
+    vercelInstallation: Prisma.$VercelInstallationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1021,6 +1247,8 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   projects<T extends Prisma.User$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  vercelConnectStates<T extends Prisma.User$vercelConnectStatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$vercelConnectStatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VercelConnectStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  vercelInstallation<T extends Prisma.User$vercelInstallationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$vercelInstallationArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VercelInstallationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1474,6 +1702,54 @@ export type User$projectsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.ProjectScalarFieldEnum | Prisma.ProjectScalarFieldEnum[]
+}
+
+/**
+ * User.vercelConnectStates
+ */
+export type User$vercelConnectStatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VercelConnectState
+   */
+  select?: Prisma.VercelConnectStateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VercelConnectState
+   */
+  omit?: Prisma.VercelConnectStateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VercelConnectStateInclude<ExtArgs> | null
+  where?: Prisma.VercelConnectStateWhereInput
+  orderBy?: Prisma.VercelConnectStateOrderByWithRelationInput | Prisma.VercelConnectStateOrderByWithRelationInput[]
+  cursor?: Prisma.VercelConnectStateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VercelConnectStateScalarFieldEnum | Prisma.VercelConnectStateScalarFieldEnum[]
+}
+
+/**
+ * User.vercelInstallation
+ */
+export type User$vercelInstallationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VercelInstallation
+   */
+  select?: Prisma.VercelInstallationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VercelInstallation
+   */
+  omit?: Prisma.VercelInstallationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VercelInstallationInclude<ExtArgs> | null
+  where?: Prisma.VercelInstallationWhereInput
+  orderBy?: Prisma.VercelInstallationOrderByWithRelationInput | Prisma.VercelInstallationOrderByWithRelationInput[]
+  cursor?: Prisma.VercelInstallationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VercelInstallationScalarFieldEnum | Prisma.VercelInstallationScalarFieldEnum[]
 }
 
 /**
